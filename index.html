@@ -546,15 +546,17 @@ button {
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-rows: 1fr 1fr;
-  gap: 12px;
+  gap: 0;
   min-height: 0;
-  overflow: hidden;
+  overflow: visible;
+  perspective: 1200px;
+  padding: 4px 8px 8px;
 }
 
 .example-card {
   position: relative;
   background: #fff;
-  border-radius: 12px;
+  border-radius: 14px;
   padding: 12px 14px 10px;
   display: flex;
   flex-direction: column;
@@ -562,6 +564,70 @@ button {
   overflow: hidden;
   min-height: 0;
   min-width: 0;
+  margin: 4px;
+  box-shadow: 0 6px 14px rgba(20, 20, 20, 0.08), 0 1px 3px rgba(20, 20, 20, 0.06);
+  transform-origin: center center;
+  will-change: transform;
+  animation: cardScatterIn 700ms cubic-bezier(0.34, 1.45, 0.64, 1) backwards;
+  transition: transform 220ms cubic-bezier(0.34, 1.45, 0.64, 1), box-shadow 220ms ease;
+}
+
+/* Each card rests at a small offset + rotation, and enters from a different direction. */
+.examples-grid > .example-card:nth-child(1) {
+  --rest-tx: 6px;  --rest-ty: 4px;  --rest-rot: -3deg;
+  --enter-tx: -56px; --enter-ty: -38px; --enter-rot: -14deg;
+  z-index: 4;
+  animation-delay: 0ms;
+}
+.examples-grid > .example-card:nth-child(2) {
+  --rest-tx: -4px; --rest-ty: 8px;  --rest-rot:  2.5deg;
+  --enter-tx: 60px;  --enter-ty: -34px; --enter-rot: 14deg;
+  z-index: 3;
+  animation-delay: 90ms;
+}
+.examples-grid > .example-card:nth-child(3) {
+  --rest-tx: 8px;  --rest-ty: -4px; --rest-rot:  3.5deg;
+  --enter-tx: -52px; --enter-ty: 36px; --enter-rot: -10deg;
+  z-index: 2;
+  animation-delay: 180ms;
+}
+.examples-grid > .example-card:nth-child(4) {
+  --rest-tx: -6px; --rest-ty: -6px; --rest-rot: -2.5deg;
+  --enter-tx: 56px;  --enter-ty: 40px; --enter-rot: 12deg;
+  z-index: 5;
+  animation-delay: 270ms;
+}
+
+/* Default rest (in case no nth-child variables apply) */
+.example-card {
+  --rest-tx: 0px; --rest-ty: 0px; --rest-rot: 0deg;
+  --enter-tx: 0px; --enter-ty: 30px; --enter-rot: 0deg;
+}
+
+@keyframes cardScatterIn {
+  0%   {
+    opacity: 0;
+    transform: translate(var(--enter-tx), var(--enter-ty)) rotate(var(--enter-rot)) scale(0.86);
+  }
+  60%  {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate(var(--rest-tx), var(--rest-ty)) rotate(var(--rest-rot)) scale(1);
+  }
+}
+
+/* Cards keep their resting offset+tilt after entry */
+.examples-grid > .example-card {
+  transform: translate(var(--rest-tx), var(--rest-ty)) rotate(var(--rest-rot));
+}
+
+/* Hover: pop upright on top of the stack */
+.examples-grid > .example-card:hover {
+  transform: translate(0, -2px) rotate(0deg) scale(1.025);
+  z-index: 10;
+  box-shadow: 0 14px 28px rgba(20, 20, 20, 0.14), 0 2px 6px rgba(20, 20, 20, 0.08);
 }
 .quote-glyph {
   font-family: Georgia, serif;
