@@ -312,8 +312,6 @@ button {
 
 .chev {
   width: 26px; height: 26px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.55);
   display: flex; align-items: center; justify-content: center;
   color: var(--ink-2);
   transition: transform 200ms;
@@ -361,12 +359,16 @@ button {
 
 .summary-tag {
   display: inline-flex; align-items: center; gap: 6px;
-  background: rgba(255,255,255,0.6);
-  color: var(--ink-2);
+  background: rgba(255,255,255,0.22);
+  color: var(--ink);
   border-radius: 999px;
   padding: 4px 10px 4px 8px;
   font-size: 11px; font-weight: 600;
   margin-bottom: 8px;
+}
+.ans-card.others .summary-tag {
+  background: rgba(20,20,20,0.06);
+  color: var(--ink);
 }
 .summary-text {
   font-size: 14px;
